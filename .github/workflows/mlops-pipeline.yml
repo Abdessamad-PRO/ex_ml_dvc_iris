@@ -67,7 +67,9 @@ jobs:
 
       - name: Git push (publier dvc.lock après dvc push)
         if: github.event_name == 'push'
-        run: git push origin HEAD:${{ github.ref_name }}
+        run: |
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
 
   build-and-push-image:
     needs: run-pipeline
