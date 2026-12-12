@@ -67,7 +67,7 @@ jobs:
 
       - name: Git push (publier dvc.lock après dvc push)
         if: github.event_name == 'push'
-        run: |
+        run: | 
           git pull --rebase origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}
 
@@ -112,3 +112,5 @@ jobs:
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}/iris-production:latest"
           docker build -t "$IMAGE" .
           docker push "$IMAGE"
+
+
